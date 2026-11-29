@@ -282,3 +282,8 @@ INSERT INTO AUDIT_EVENT (actor_user_id, sponsor_id, driver_id, category, subject
 (900002, 900001, 910025, 'APPLICATION',  'tigerdriver2', 'DRIVER_APPLICATION', 910009, TRUE, 'Application approved: Strong safety record', DATE_SUB(CURRENT_TIMESTAMP, INTERVAL 40 DAY)),
 (900002, 900001, 900003, 'POINT_CHANGE', 'testdriver',   'POINT_TRANSACTION',  NULL,   TRUE, 'Quarterly safe-driving bonus (+2500)',       @td1),
 (910015, 900001, 900003, 'POINT_CHANGE', 'testdriver',   'POINT_TRANSACTION',  NULL,   TRUE, 'Zero idling violations this month (+750)',   @td2);
+
+-- Stage sponsor switching on the actual instructor login. Its Tiger balance stays intact.
+INSERT INTO DRIVER_SPONSOR (driver_id, sponsor_id, participation_status)
+VALUES (900003, 910002, 'ACTIVE')
+ON DUPLICATE KEY UPDATE participation_status = 'ACTIVE';

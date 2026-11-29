@@ -122,3 +122,16 @@ Local verification on MySQL 8.4.9 passed all 91 backend and database tests.
 The actual pre-migration backup was restored and migrated successfully on an
 isolated MySQL 8.4.9 server before the live cutover. CI is configured for MySQL
 8.4; this local result does not claim a remote CI run.
+
+### Prepare the instructor's driver for the demo
+
+After loading the demo seed, run `python scripts/prepare_demo_driver.py` from
+`backend/` with the project's Python environment and database configuration.
+The same command updates an already-seeded database without replaying awards or orders.
+It activates Blue Ridge Haulers for `testdriver`. A new membership starts at zero
+points and uses Blue Ridge's catalog. Existing balances are preserved.
+
+On first setup the command prompts privately for two recovery answers. Use demo-only
+answers and save them in the team's private demo notes. Repeat runs keep the original
+answers and passwords. Verify by switching sponsors in the driver dashboard and using
+**Forgot password** to reach the two questions.
